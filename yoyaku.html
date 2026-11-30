@@ -89,7 +89,7 @@ button { font-family: inherit; cursor: pointer; }
     <div class="grid1" id="menus">
       <button type="button" class="opt" data-v="はじめての矯正">はじめて矯正を受ける</button>
       <button type="button" class="opt" data-v="矯正の続き">矯正を続けている<small>2回目から</small></button>
-      <button type="button" class="opt" data-v="メンテナンスプラン">矯正を終えて、形を保ちたい<small>メンテナンスプラン</small></button>
+      <button type="button" class="opt" data-v="メンテナンスプラン">矯正を終えて、形を保ちたい<small>メンテナンスプラン・お店のみ</small></button>
       <button type="button" class="opt" data-v="Snail式 集中矯正" data-star="1">代表の集中矯正を受けたい<small>Snail式 集中矯正・お店のみ</small></button>
     </div>
   </div>
@@ -195,7 +195,7 @@ button { font-family: inherit; cursor: pointer; }
   }
   // えらび直しで押せなくなった物は外す
   function fix(){
-    if(S.m===FOCUS&&S.p!==SHOP){S.p=SHOP;S.t=null;}
+    if((S.m===FOCUS||S.m===MAINT)&&S.p!==SHOP){S.p=SHOP;S.t=null;}
     if(S.d&&dayOff(S.d)){S.d=null;S.t=null;}
     if(S.d&&S.t&&S.p===SHOP&&/:/.test(S.t)&&slotBusy(S.d,S.t)) S.t=null;
   }
@@ -207,7 +207,7 @@ button { font-family: inherit; cursor: pointer; }
   function drawTop(){
     mark($('menus'),S.m); mark($('nums'),S.n); mark($('places'),S.p); mark($('tiers'),S.r); mark($('coupon'),S.c?'1':null);
     $('tierCard').hidden=!needTier();
-    $('places').children[1].disabled=(S.m===FOCUS);
+    $('places').children[1].disabled=(S.m===FOCUS||S.m===MAINT);
   }
   function drawCal(){
     var y=view.getFullYear(), m=view.getMonth();
@@ -261,12 +261,7 @@ button { font-family: inherit; cursor: pointer; }
       if(n>1) L.push(['矯正 2本目から × '+(n-1)+'本',7000*(n-1)]);
       if(home) note='香取市外への出張は、出張費 1,000円が加わります。';
     }else if(S.m==='メンテナンスプラン'){
-      if(home){
-        if(n===1) L.push(['プレート1枚（出張費を含みます）',6000]);
-        else L.push(['プレート2枚以上（出張費を含みます）',10000]);
-      }else{
-        L.push([S.r+' 爪1枚 '+yen(TIER[S.r])+' × '+n+'枚',TIER[S.r]*n]);
-      }
+      L.push([S.r+' 爪1枚 '+yen(TIER[S.r])+' × '+n+'枚',TIER[S.r]*n]);
       note='前回から6週間以内に受ける方の料金です。公式LINEにご登録の方が対象です。';
     }else{
       L.push(['集中矯正 1枚目',22800]);
