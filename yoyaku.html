@@ -112,6 +112,16 @@ button { font-family: inherit; cursor: pointer; }
     </div>
   </div>
 
+  <div class="card" id="tierCard" hidden>
+    <p class="h"><span>＋</span>メンテナンスのプランを選ぶ</p>
+    <div class="grid1" id="tiers">
+      <button type="button" class="opt" data-v="松">松　爪1枚 ¥5,500<small>条件なし</small></button>
+      <button type="button" class="opt" data-v="竹">竹　爪1枚 ¥4,500<small>次回のご予約をその日に決める</small></button>
+      <button type="button" class="opt" data-v="梅">梅　爪1枚 ¥4,000<small>次回のご予約をその日に決める＋お支払いはキャッシュレスだけ</small></button>
+    </div>
+    <p class="hint">爪1枚ごとの料金です（2枚なら2枚分）。ほかの爪の爪切りは含みません（1本 ¥500）。Snailの公式LINEにご登録の方が対象です。</p>
+  </div>
+
   <div class="card">
     <p class="h"><span>04</span>日にちを選ぶ</p>
     <div class="cal-head">
@@ -127,6 +137,13 @@ button { font-family: inherit; cursor: pointer; }
   <div class="card">
     <p class="h"><span>05</span>時間を選ぶ</p>
     <div id="times"></div>
+  </div>
+
+  <div class="card">
+    <p class="h"><span>✓</span>クーポン</p>
+    <div class="grid1" id="coupon">
+      <button type="button" class="opt" data-v="1">永年クーポンを使う<small>お持ちの方だけ・1,000円引き（お店で確かめます）</small></button>
+    </div>
   </div>
 
   <div class="out" aria-live="polite">
@@ -148,7 +165,9 @@ button { font-family: inherit; cursor: pointer; }
   var minD=new Date(today.getTime()); minD.setDate(minD.getDate()+1);
   var maxD=new Date(today.getTime()); maxD.setDate(maxD.getDate()+MAX);
   var view=new Date(minD.getFullYear(),minD.getMonth(),1);
-  var S={m:null,n:null,p:null,d:null,t:null};
+  var S={m:null,n:null,p:null,d:null,t:null,r:null,c:false};
+  var MAINT='メンテナンスプラン', TIER={'松':5500,'竹':4500,'梅':4000};
+  function needTier(){return S.m===MAINT&&S.p===SHOP;}
   var A=null; // 休みの日・うまった時間（取れなければ null のまま＝全部押せる）
   function same(a,b){return a&&b&&a.getTime()===b.getTime();}
   function dl(d){return (d.getMonth()+1)+'月'+d.getDate()+'日（'+WD[d.getDay()]+'）';}
@@ -186,7 +205,8 @@ button { font-family: inherit; cursor: pointer; }
   }
   $('wds').innerHTML=WD.map(function(w,i){return '<div class="wd'+(i===0?' sun':i===6?' sat':'')+'">'+w+'</div>';}).join('');
   function drawTop(){
-    mark($('menus'),S.m); mark($('nums'),S.n); mark($('places'),S.p);
+    mark($('menus'),S.m); mark($('nums'),S.n); mark($('places'),S.p); mark($('tiers'),S.r); mark($('coupon'),S.c?'1':null);
+    $('tierCard').hidden=!needTier();
     $('places').children[1].disabled=(S.m===FOCUS);
   }
   function drawCal(){
@@ -231,7 +251,7 @@ button { font-family: inherit; cursor: pointer; }
     }
     $('times').innerHTML='<p class="sub">午前</p><div class="grid4">'+am+'</div><p class="sub">午後</p><div class="grid4">'+pm+'</div>'+(full?'<p class="hint">うすい色の時間は、すでに予約が入っています。</p>':'');
   }
-  function yen(v){return '\u00a5'+v.toLocaleString('ja-JP');}
+  function yen(v){return (v<0?'−':'')+'\u00a5'+Math.abs(v).toLocaleString('ja-JP');}
   // 料金（ホームページの料金の画面と同じ決まり）
   function price(){
     var n=Number(S.n), home=isHome(), L=[], note='';
@@ -241,36 +261,43 @@ button { font-family: inherit; cursor: pointer; }
       if(n>1) L.push(['矯正 2本目から × '+(n-1)+'本',7000*(n-1)]);
       if(home) note='香取市外への出張は、出張費 1,000円が加わります。';
     }else if(S.m==='メンテナンスプラン'){
-      if(n===1) L.push(['プレート1枚'+(home?'（出張費を含みます）':''),home?6000:5000]);
-      else L.push(['プレート2枚以上'+(home?'（出張費を含みます）':''),10000]);
-      note=(n>1&&!home?'爪切りを含みます。':'')+'前回から6週間以内に受ける方の料金です。';
+      if(home){
+        if(n===1) L.push(['プレート1枚（出張費を含みます）',6000]);
+        else L.push(['プレート2枚以上（出張費を含みます）',10000]);
+      }else{
+        L.push([S.r+' 爪1枚 '+yen(TIER[S.r])+' × '+n+'枚',TIER[S.r]*n]);
+      }
+      note='前回から6週間以内に受ける方の料金です。公式LINEにご登録の方が対象です。';
     }else{
       L.push(['集中矯正 1枚目',22800]);
       if(n>1) L.push(['集中矯正 2枚目から × '+(n-1)+'枚',14000*(n-1)]);
       note='カウンセリングを含みます。';
     }
     var t=0; for(var i=0;i<L.length;i++) t+=L[i][1];
+    if(S.c&&t>0){var off=Math.min(1000,t); L.push(['永年クーポン',-off]); t-=off;}
     return {lines:L,total:t,note:note};
   }
   function drawSum(){
-    var ok=S.m&&S.n&&S.p&&S.d&&S.t, a=$('send');
+    var ok=S.m&&S.n&&S.p&&S.d&&S.t&&(!needTier()||S.r), a=$('send');
     if(!ok){
-      var need=[]; if(!S.m) need.push('内容'); if(!S.n) need.push('本数'); if(!S.p) need.push('場所'); if(!S.d) need.push('日にち'); if(!S.t) need.push('時間');
+      var need=[]; if(!S.m) need.push('内容'); if(!S.n) need.push('本数'); if(!S.p) need.push('場所'); if(needTier()&&!S.r) need.push('プラン'); if(!S.d) need.push('日にち'); if(!S.t) need.push('時間');
       $('sum').innerHTML='<p class="wait">'+need.join('・')+' を選んでください。</p>';
       a.setAttribute('aria-disabled','true'); a.setAttribute('href','#'); return;
     }
-    var P=price(), h='<p class="pick">'+dl(S.d)+' '+S.t+'<small>'+S.p+'・'+S.m+'・'+S.n+'本</small></p><div class="est-box">';
+    var P=price(), h='<p class="pick">'+dl(S.d)+' '+S.t+'<small>'+S.p+'・'+S.m+(needTier()?'（'+S.r+'）':'')+'・'+S.n+'本'+(S.c?'・永年クーポン':'')+'</small></p><div class="est-box">';
     for(var i=0;i<P.lines.length;i++) h+='<div class="est-line"><span>'+P.lines[i][0]+'</span><i></i><span>'+yen(P.lines[i][1])+'</span></div>';
     h+='<div class="est-total"><span>お見積り（税込）</span><b>'+yen(P.total)+'</b></div>';
     h+='<p class="est-memo">'+P.note+'爪の状態を見て、始める前に金額をお伝えします。</p></div>';
     $('sum').innerHTML=h;
-    var text='【予約の希望】'+(S.d.getMonth()+1)+'月'+S.d.getDate()+'日 '+S.t+'\n場所：'+S.p+'\n内容：'+S.m+'・'+S.n+'本\nお見積り：'+P.total.toLocaleString('ja-JP')+'円';
+    var text='【予約の希望】'+(S.d.getMonth()+1)+'月'+S.d.getDate()+'日 '+S.t+'\n場所：'+S.p+'\n内容：'+S.m+(needTier()?'（'+S.r+'）':'')+'・'+S.n+'本'+(S.c?'\nクーポン：永年クーポンを使う':'')+'\nお見積り：'+P.total.toLocaleString('ja-JP')+'円';
     a.setAttribute('href','https://line.me/R/oaMessage/%40642iiuyv/?'+encodeURIComponent(text));
     a.setAttribute('aria-disabled','false');
   }
   function draw(){fix();drawTop();drawCal();drawTimes();drawSum();}
   $('menus').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.m=b.getAttribute('data-v');draw();});
   $('nums').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.n=b.getAttribute('data-v');draw();});
+  $('tiers').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.r=b.getAttribute('data-v');draw();});
+  $('coupon').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.c=!S.c;draw();});
   $('places').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var v=b.getAttribute('data-v');if(v!==S.p)S.t=null;S.p=v;draw();});
   $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
     S.d=new Date(view.getFullYear(),view.getMonth(),Number(b.getAttribute('data-d')));draw();});
