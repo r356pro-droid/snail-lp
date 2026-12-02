@@ -113,11 +113,10 @@ button { font-family: inherit; cursor: pointer; }
   </div>
 
   <div class="card" id="tierCard" hidden>
-    <p class="h"><span>＋</span>メンテナンスのプランを選ぶ</p>
+    <p class="h"><span>＋</span>メンテナンスの料金を選ぶ</p>
     <div class="grid1" id="tiers">
-      <button type="button" class="opt" data-v="松">松　爪1枚 ¥5,500<small>条件なし</small></button>
-      <button type="button" class="opt" data-v="竹">竹　爪1枚 ¥4,500<small>次回のご予約をその日に決める</small></button>
-      <button type="button" class="opt" data-v="梅">梅　爪1枚 ¥4,000<small>次回のご予約をその日に決める＋お支払いはキャッシュレスだけ</small></button>
+      <button type="button" class="opt" data-v="次回予約あり">次回のご予約あり　爪1枚 ¥4,000<small>次回のご予約をその日に決める方（お支払いは現金でもキャッシュレスでも）</small></button>
+      <button type="button" class="opt" data-v="次回予約なし">次回のご予約なし　爪1枚 ¥5,500<small>条件なし</small></button>
     </div>
     <p class="hint">爪1枚ごとの料金です（2枚なら2枚分）。ほかの爪の爪切りは含みません（1本 ¥500）。Snailの公式LINEにご登録の方が対象です。</p>
   </div>
@@ -166,7 +165,7 @@ button { font-family: inherit; cursor: pointer; }
   var maxD=new Date(today.getTime()); maxD.setDate(maxD.getDate()+MAX);
   var view=new Date(minD.getFullYear(),minD.getMonth(),1);
   var S={m:null,n:null,p:null,d:null,t:null,r:null,c:false};
-  var MAINT='メンテナンスプラン', TIER={'松':5500,'竹':4500,'梅':4000};
+  var MAINT='メンテナンスプラン', TIER={'次回予約あり':4000,'次回予約なし':5500};
   function needTier(){return S.m===MAINT&&S.p===SHOP;}
   var A=null; // 休みの日・うまった時間（取れなければ null のまま＝全部押せる）
   function same(a,b){return a&&b&&a.getTime()===b.getTime();}
@@ -275,7 +274,7 @@ button { font-family: inherit; cursor: pointer; }
   function drawSum(){
     var ok=S.m&&S.n&&S.p&&S.d&&S.t&&(!needTier()||S.r), a=$('send');
     if(!ok){
-      var need=[]; if(!S.m) need.push('内容'); if(!S.n) need.push('本数'); if(!S.p) need.push('場所'); if(needTier()&&!S.r) need.push('プラン'); if(!S.d) need.push('日にち'); if(!S.t) need.push('時間');
+      var need=[]; if(!S.m) need.push('内容'); if(!S.n) need.push('本数'); if(!S.p) need.push('場所'); if(needTier()&&!S.r) need.push('料金'); if(!S.d) need.push('日にち'); if(!S.t) need.push('時間');
       $('sum').innerHTML='<p class="wait">'+need.join('・')+' を選んでください。</p>';
       a.setAttribute('aria-disabled','true'); a.setAttribute('href','#'); return;
     }

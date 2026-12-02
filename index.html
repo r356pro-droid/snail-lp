@@ -874,9 +874,8 @@ section { padding: 96px 0; }
           <tr><td class="menu">1本目</td><td class="yen">¥8,000</td><td class="time">約60分前後</td></tr>
           <tr><td class="menu">2本目から（1本につき）</td><td class="yen">+¥7,000</td><td class="time">―</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">メンテナンスプラン（矯正を終えた方・毎月）</td></tr>
-          <tr><td class="menu">松（条件なし）</td><td class="yen">爪1枚 ¥5,500</td><td class="time">1枚 約15分</td></tr>
-          <tr><td class="menu">竹（次回のご予約をその日に決める）</td><td class="yen">爪1枚 ¥4,500</td><td class="time">1枚 約15分</td></tr>
-          <tr><td class="menu">梅（次回のご予約をその日に決める＋キャッシュレスのお支払いだけ）</td><td class="yen">爪1枚 ¥4,000</td><td class="time">1枚 約15分</td></tr>
+          <tr><td class="menu">次回のご予約あり（次回のご予約をその日に決める方）</td><td class="yen">爪1枚 ¥4,000</td><td class="time">1枚 約15分</td></tr>
+          <tr><td class="menu">次回のご予約なし</td><td class="yen">爪1枚 ¥5,500</td><td class="time">1枚 約15分</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">Snail式 集中矯正（代表施術・店舗のみ）</td></tr>
           <tr><td class="menu">1枚</td><td class="yen">¥22,800</td><td class="time">―</td></tr>
           <tr><td class="menu">2枚</td><td class="yen">¥36,800</td><td class="time">―</td></tr>
@@ -1138,9 +1137,9 @@ countObserver.observe(document.querySelector('.number-bar'));
       note=S.kind==='first'?'2回目からは、カウンセリングがかかりません。':'毎回、この料金です。';
       if(S.place==='in') note+='香取市内は、出張費がかかりません。';
     }else if(S.kind==='maint'){
-      name='メンテナンスプラン（毎月・竹）';
-      L.push(['竹 爪1枚 \u00a54,500 × '+n+'枚',4500*n]);
-      note='次回のご予約をその日に決める方の料金です。条件なしの松は'+yen(5500*n)+'、キャッシュレスでお支払いの梅は'+yen(4000*n)+'です。公式LINEにご登録の方が対象です。';
+      name='メンテナンスプラン（毎月）';
+      L.push(['次回のご予約あり 爪1枚 \u00a54,000 × '+n+'枚',4000*n]);
+      note='次回のご予約をその日に決める方の料金です（お支払いは現金でもキャッシュレスでも）。次回のご予約なしは'+yen(5500*n)+'です。公式LINEにご登録の方が対象です。';
     }else{
       name='Snail式 集中矯正（代表施術）';
       L.push(['1枚目',22800]);
