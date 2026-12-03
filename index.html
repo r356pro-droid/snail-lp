@@ -324,6 +324,12 @@ section { padding: 96px 0; }
 .price-table .yen { font-family: 'Shippori Mincho', serif; font-weight: 700; color: var(--teal-dark); font-size: 1.05rem; }
 .price-table .yen small { font-size: 0.62em; font-weight: 500; color: var(--text-light); }
 .price-table .time { font-size: 0.82rem; color: var(--text-light); }
+.maint-hero { max-width: 860px; margin: 28px auto 0; background: var(--teal-bg); border: 2px solid var(--teal-light); border-radius: var(--radius); padding: 22px 20px; text-align: center; }
+.maint-hero .mh-cap { font-size: 0.9rem; font-weight: 700; color: var(--teal-mid); margin: 0; }
+.maint-hero .mh-price { font-family: 'Shippori Mincho', serif; font-weight: 700; color: var(--teal-dark); font-size: 2.6rem; line-height: 1.2; margin: 6px 0 2px; }
+.maint-hero .mh-price small { font-size: 0.4em; font-weight: 600; color: var(--text-light); margin-left: 4px; }
+.maint-hero .mh-lead { font-size: 1.02rem; font-weight: 700; color: var(--text); margin: 4px 0 8px; }
+.maint-hero .mh-sub { font-size: 0.82rem; color: var(--text-light); line-height: 1.8; margin: 0; }
 .price-note { margin: 22px auto 0; max-width: 860px; font-size: 0.82rem; color: var(--text-light); background: var(--cream); padding: 18px 24px; border-radius: var(--radius-sm); line-height: 1.9; border: 1px solid rgba(11,79,94,0.04); }
 .compare-box { max-width: 760px; margin: 36px auto 0; background: var(--cream); border-radius: var(--radius); padding: 32px 28px; border: 1px solid rgba(11,79,94,0.06); }
 .compare-box h3 { font-family: 'Shippori Mincho', serif; font-size: 1.05rem; color: var(--teal-dark); text-align: center; margin-bottom: 20px; }
@@ -856,6 +862,12 @@ section { padding: 96px 0; }
       </div>
       <div class="est-out" id="estOut" aria-live="polite"></div>
     </div>
+    <div class="maint-hero fade-up">
+      <p class="mh-cap">矯正を終えた方の メンテナンスプラン</p>
+      <p class="mh-price">月¥3,000〜<small>爪1枚・税込</small></p>
+      <p class="mh-lead">巻き爪の再発予防に。整えた形を、毎月のお手入れで保ちます。</p>
+      <p class="mh-sub">毎月引き落としのサブスク（月2回まで・縛りなし）の料金です。<br>来た日にお支払いの場合は、爪1枚 ¥4,000（次回のご予約あり）／¥5,500（次回のご予約なし）。</p>
+    </div>
     <details class="price-all fade-up">
       <summary>料金表をすべて見る（ご自宅への出張はこちら）</summary>
     <div class="price-table-wrap">
@@ -1128,7 +1140,7 @@ countObserver.observe(document.querySelector('.number-bar'));
       if(k==='kind'&&b.getAttribute('data-v')==='focus') b.disabled=(S.place==='in'||S.place==='out');
       var on=String(S[k])===b.getAttribute('data-v'); b.className=on?'on':''; b.setAttribute('aria-pressed',on?'true':'false');}
     if(!S.place||!S.kind||!S.n){out.innerHTML=CAP+'<p class="est-wait">当てはまるものを2つ選ぶと、<br>ここに料金が出ます。</p>';return;}
-    var n=S.n,L=[],name='',note='',home=S.place!=='shop';
+    var n=S.n,L=[],name='',note='',home=S.place!=='shop',mon=false;
     if(S.kind==='first'||S.kind==='cont'){
       name='B/Sスパンゲ矯正';
       if(S.kind==='first') L.push(['カウンセリング（初回のみ）',3000]);
@@ -1139,8 +1151,8 @@ countObserver.observe(document.querySelector('.number-bar'));
       if(S.place==='in') note+='香取市内は、出張費がかかりません。';
     }else if(S.kind==='maint'){
       name='メンテナンスプラン（毎月）';
-      L.push(['次回のご予約あり 爪1枚 \u00a54,000 × '+n+'枚',4000*n]);
-      note='次回のご予約をその日に決める方の料金です（お支払いは現金でもキャッシュレスでも）。次回のご予約なしは'+yen(5500*n)+'です。毎月引き落としのサブスクなら月'+yen(3000*n)+'（月2回まで・縛りなし）。公式LINEにご登録の方が対象です。';
+      L.push(['サブスク 爪1枚 月\u00a53,000 × '+n+'枚',3000*n]); mon=true;
+      note='毎月引き落としのサブスク（月2回まで・縛りなし）の料金です。来た日にお支払いの場合は、次回のご予約ありで'+yen(4000*n)+'、なしで'+yen(5500*n)+'です。公式LINEにご登録の方が対象です。';
     }else{
       name='Snail式 集中矯正（代表施術）';
       L.push(['1枚目',22800]);
@@ -1148,8 +1160,8 @@ countObserver.observe(document.querySelector('.number-bar'));
       note='カウンセリングを含みます。';
     }
     var t=0,h=CAP+'<p class="est-name">'+name+'</p>';
-    for(var j=0;j<L.length;j++){t+=L[j][1];h+=line(L[j][0],L[j][1]);}
-    h+='<div class="est-total"><span>合計（税込）</span><b>'+yen(t)+'</b></div>';
+    for(var j=0;j<L.length;j++){t+=L[j][1];h+=mon?line(L[j][0],L[j][1]).replace('<span>\u00a5','<span>月\u00a5'):line(L[j][0],L[j][1]);}
+    h+='<div class="est-total"><span>'+(mon?'月額（税込）':'合計（税込）')+'</span><b>'+(mon?'月':'')+yen(t)+'</b></div>';
     h+='<p class="est-note">'+note+'<br>お店で受ける場合の料金です。爪の状態を見て、始める前に金額をお伝えします。</p>';
     out.innerHTML=h;
   }
