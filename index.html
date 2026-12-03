@@ -874,6 +874,7 @@ section { padding: 96px 0; }
           <tr><td class="menu">1本目</td><td class="yen">¥8,000</td><td class="time">約60分前後</td></tr>
           <tr><td class="menu">2本目から（1本につき）</td><td class="yen">+¥7,000</td><td class="time">―</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">メンテナンスプラン（矯正を終えた方・毎月）</td></tr>
+          <tr><td class="menu">サブスク（毎月引き落とし・月2回まで・縛りなし）</td><td class="yen">爪1枚 月¥3,000</td><td class="time">1枚 約15分</td></tr>
           <tr><td class="menu">次回のご予約あり（次回のご予約をその日に決める方）</td><td class="yen">爪1枚 ¥4,000</td><td class="time">1枚 約15分</td></tr>
           <tr><td class="menu">次回のご予約なし</td><td class="yen">爪1枚 ¥5,500</td><td class="time">1枚 約15分</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">Snail式 集中矯正（代表施術・店舗のみ）</td></tr>
@@ -1139,7 +1140,7 @@ countObserver.observe(document.querySelector('.number-bar'));
     }else if(S.kind==='maint'){
       name='メンテナンスプラン（毎月）';
       L.push(['次回のご予約あり 爪1枚 \u00a54,000 × '+n+'枚',4000*n]);
-      note='次回のご予約をその日に決める方の料金です（お支払いは現金でもキャッシュレスでも）。次回のご予約なしは'+yen(5500*n)+'です。公式LINEにご登録の方が対象です。';
+      note='次回のご予約をその日に決める方の料金です（お支払いは現金でもキャッシュレスでも）。次回のご予約なしは'+yen(5500*n)+'です。毎月引き落としのサブスクなら月'+yen(3000*n)+'（月2回まで・縛りなし）。公式LINEにご登録の方が対象です。';
     }else{
       name='Snail式 集中矯正（代表施術）';
       L.push(['1枚目',22800]);
