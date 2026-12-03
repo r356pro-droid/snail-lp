@@ -139,13 +139,6 @@ button { font-family: inherit; cursor: pointer; }
     <div id="times"></div>
   </div>
 
-  <div class="card">
-    <p class="h"><span>✓</span>クーポン</p>
-    <div class="grid1" id="coupon">
-      <button type="button" class="opt" data-v="1">永年クーポンを使う<small>お持ちの方だけ・1,000円引き（お店で確かめます）</small></button>
-    </div>
-  </div>
-
   <div class="out" aria-live="polite">
     <p class="cap">ご希望の内容とお見積り</p>
     <div id="sum"></div>
@@ -165,7 +158,7 @@ button { font-family: inherit; cursor: pointer; }
   var minD=new Date(today.getTime()); minD.setDate(minD.getDate()+1);
   var maxD=new Date(today.getTime()); maxD.setDate(maxD.getDate()+MAX);
   var view=new Date(minD.getFullYear(),minD.getMonth(),1);
-  var S={m:null,n:null,p:null,d:null,t:null,r:null,c:false};
+  var S={m:null,n:null,p:null,d:null,t:null,r:null};
   var MAINT='メンテナンスプラン', TIER={'次回予約あり':4000,'次回予約なし':5500}, SUB=3000; // サブスク＝爪1枚 月3,000円を毎月引き落とし（2026-12-03）
   function needTier(){return S.m===MAINT&&S.p===SHOP;}
   var A=null; // 休みの日・うまった時間（取れなければ null のまま＝全部押せる）
@@ -205,7 +198,7 @@ button { font-family: inherit; cursor: pointer; }
   }
   $('wds').innerHTML=WD.map(function(w,i){return '<div class="wd'+(i===0?' sun':i===6?' sat':'')+'">'+w+'</div>';}).join('');
   function drawTop(){
-    mark($('menus'),S.m); mark($('nums'),S.n); mark($('places'),S.p); mark($('tiers'),S.r); mark($('coupon'),S.c?'1':null);
+    mark($('menus'),S.m); mark($('nums'),S.n); mark($('places'),S.p); mark($('tiers'),S.r);
     $('tierCard').hidden=!needTier();
     $('places').children[1].disabled=(S.m===FOCUS||S.m===MAINT);
   }
@@ -274,7 +267,6 @@ button { font-family: inherit; cursor: pointer; }
       note='カウンセリングを含みます。';
     }
     var t=0; for(var i=0;i<L.length;i++) t+=L[i][1];
-    if(S.c&&t>0){var off=Math.min(1000,t); L.push(['永年クーポン',-off]); t-=off;}
     return {lines:L,total:t,note:note,monthly:mon};
   }
   function drawSum(){
@@ -284,12 +276,12 @@ button { font-family: inherit; cursor: pointer; }
       $('sum').innerHTML='<p class="wait">'+need.join('・')+' を選んでください。</p>';
       a.setAttribute('aria-disabled','true'); a.setAttribute('href','#'); return;
     }
-    var P=price(), h='<p class="pick">'+dl(S.d)+' '+S.t+'<small>'+S.p+'・'+S.m+(needTier()?'（'+S.r+'）':'')+'・'+S.n+'本'+(S.c?'・永年クーポン':'')+'</small></p><div class="est-box">';
+    var P=price(), h='<p class="pick">'+dl(S.d)+' '+S.t+'<small>'+S.p+'・'+S.m+(needTier()?'（'+S.r+'）':'')+'・'+S.n+'本'+'</small></p><div class="est-box">';
     for(var i=0;i<P.lines.length;i++) h+='<div class="est-line"><span>'+P.lines[i][0]+'</span><i></i><span>'+yen(P.lines[i][1])+'</span></div>';
     h+='<div class="est-total"><span>お見積り（税込）</span><b>'+yen(P.total)+'</b></div>';
     h+='<p class="est-memo">'+P.note+'爪の状態を見て、始める前に金額をお伝えします。</p></div>';
     $('sum').innerHTML=h;
-    var text='【予約の希望】'+(S.d.getMonth()+1)+'月'+S.d.getDate()+'日 '+S.t+'\n場所：'+S.p+'\n内容：'+S.m+(needTier()?'（'+S.r+'）':'')+'・'+S.n+'本'+(S.c?'\nクーポン：永年クーポンを使う':'')+'\nお見積り：'+(P.monthly?'来た日のお支払いなし（サブスク 月'+P.monthly.toLocaleString('ja-JP')+'円）':P.total.toLocaleString('ja-JP')+'円');
+    var text='【予約の希望】'+(S.d.getMonth()+1)+'月'+S.d.getDate()+'日 '+S.t+'\n場所：'+S.p+'\n内容：'+S.m+(needTier()?'（'+S.r+'）':'')+'・'+S.n+'本'+'\nお見積り：'+(P.monthly?'来た日のお支払いなし（サブスク 月'+P.monthly.toLocaleString('ja-JP')+'円）':P.total.toLocaleString('ja-JP')+'円');
     a.setAttribute('href','https://line.me/R/oaMessage/%40642iiuyv/?'+encodeURIComponent(text));
     a.setAttribute('aria-disabled','false');
   }
@@ -297,7 +289,6 @@ button { font-family: inherit; cursor: pointer; }
   $('menus').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.m=b.getAttribute('data-v');draw();});
   $('nums').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.n=b.getAttribute('data-v');draw();});
   $('tiers').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.r=b.getAttribute('data-v');draw();});
-  $('coupon').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;S.c=!S.c;draw();});
   $('places').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var v=b.getAttribute('data-v');if(v!==S.p)S.t=null;S.p=v;draw();});
   $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
     S.d=new Date(view.getFullYear(),view.getMonth(),Number(b.getAttribute('data-d')));draw();});
