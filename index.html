@@ -866,7 +866,7 @@ section { padding: 96px 0; }
       <p class="mh-cap">矯正を終えた方の メンテナンスプラン</p>
       <p class="mh-price">月¥3,000〜<small>爪1枚・税込</small></p>
       <p class="mh-lead">巻き爪の再発予防に。整えた形を、毎月のお手入れで保ちます。</p>
-      <p class="mh-sub">毎月引き落としのサブスク（月2回まで・縛りなし）の料金です。<br>来た日にお支払いの場合は、爪1枚 ¥4,000（次回のご予約あり）／¥5,500（次回のご予約なし）。</p>
+      <p class="mh-sub">毎月引き落としのサブスク（決めた爪だけ・月2回まで・縛りなし）の料金です。<br>来た日にお支払いの場合は、爪1枚 ¥4,000（次回のご予約あり）／¥5,500（次回のご予約なし）。</p>
     </div>
     <details class="price-all fade-up">
       <summary>料金表をすべて見る（ご自宅への出張はこちら）</summary>
@@ -886,7 +886,7 @@ section { padding: 96px 0; }
           <tr><td class="menu">1本目</td><td class="yen">¥8,000</td><td class="time">約60分前後</td></tr>
           <tr><td class="menu">2本目から（1本につき）</td><td class="yen">+¥7,000</td><td class="time">―</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">メンテナンスプラン（矯正を終えた方・毎月）</td></tr>
-          <tr><td class="menu">サブスク（毎月引き落とし・月2回まで・縛りなし）</td><td class="yen">爪1枚 月¥3,000</td><td class="time">1枚 約15分</td></tr>
+          <tr><td class="menu">サブスク（毎月引き落とし・決めた爪だけ・月2回まで・縛りなし）</td><td class="yen">爪1枚 月¥3,000</td><td class="time">1枚 約15分</td></tr>
           <tr><td class="menu">次回のご予約あり（次回のご予約をその日に決める方）</td><td class="yen">爪1枚 ¥4,000</td><td class="time">1枚 約15分</td></tr>
           <tr><td class="menu">次回のご予約なし</td><td class="yen">爪1枚 ¥5,500</td><td class="time">1枚 約15分</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">Snail式 集中矯正（代表施術・店舗のみ）</td></tr>
@@ -905,7 +905,7 @@ section { padding: 96px 0; }
     </div>
     <div class="price-note">
       ※ 表示価格はすべて消費税込みです。2026年12月1日からの料金です（11月30日までのご来店は、これまでの料金です）。<br>
-      ※ メンテナンスプランは、Snailの公式LINEにご登録の方で、前回から6週間以内に受ける方の料金です（サブスクを続けている方は、6週間を過ぎてもこの料金のままです）。爪1枚ごとの料金で、2枚なら2枚分になります。ほかの爪の爪切りは含みません（1本 ¥500）。<br>
+      ※ メンテナンスプランは、Snailの公式LINEにご登録の方で、前回から6週間以内に受ける方の料金です（サブスクを続けている方は、6週間を過ぎてもこの料金のままです）。爪1枚ごとの料金で、2枚なら2枚分になります。ほかの爪の爪切りは含みません（1本 ¥500）。サブスクは、申し込みのときに決めた爪だけが対象です（月ごとにほかの爪に替えることはできません）。<br>
       ※ メンテナンスプランは、お店で受けるメニューです（ご自宅への出張では受けていません）。<br>
       ※ Snail式 集中矯正の料金には、カウンセリングを含みます。<br>
       ※ 肥厚爪ケアは、カウンセリング料がかかりません。<br>
@@ -1160,7 +1160,7 @@ countObserver.observe(document.querySelector('.number-bar'));
     }else if(S.kind==='maint'){
       name='メンテナンスプラン（毎月）';
       L.push(['サブスク 爪1枚 月\u00a53,000 × '+n+'枚',3000*n]); mon=true;
-      note='毎月引き落としのサブスク（月2回まで・縛りなし）の料金です。来た日にお支払いの場合は、次回のご予約ありで'+yen(4000*n)+'、なしで'+yen(5500*n)+'です。公式LINEにご登録の方が対象です。';
+      note='毎月引き落としのサブスク（決めた爪だけ・月2回まで・縛りなし）の料金です。来た日にお支払いの場合は、次回のご予約ありで'+yen(4000*n)+'、なしで'+yen(5500*n)+'です。公式LINEにご登録の方が対象です。';
     }else{
       name='Snail式 集中矯正（代表施術）';
       L.push(['1枚目',22800]);

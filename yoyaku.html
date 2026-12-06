@@ -115,7 +115,7 @@ button { font-family: inherit; cursor: pointer; }
   <div class="card" id="tierCard" hidden>
     <p class="h"><span>＋</span>メンテナンスの料金を選ぶ</p>
     <div class="grid1" id="tiers">
-      <button type="button" class="opt" data-v="サブスク">サブスク（毎月引き落とし）　爪1枚 月¥3,000<small>月2回まで・縛りなし。来た日のお支払いはありません</small></button>
+      <button type="button" class="opt" data-v="サブスク">サブスク（毎月引き落とし）　爪1枚 月¥3,000<small>決めた爪だけ・月2回まで・縛りなし。来た日のお支払いはありません</small></button>
       <button type="button" class="opt" data-v="次回予約あり">次回のご予約あり　爪1枚 ¥4,000<small>次回のご予約をその日に決める方（お支払いは現金でもキャッシュレスでも）</small></button>
       <button type="button" class="opt" data-v="次回予約なし">次回のご予約なし　爪1枚 ¥5,500<small>条件なし</small></button>
     </div>
@@ -256,7 +256,7 @@ button { font-family: inherit; cursor: pointer; }
     }else if(S.m==='メンテナンスプラン'){
       if(S.r==='サブスク'){
         L.push(['サブスク 爪'+n+'枚（月額 '+yen(SUB*n)+' は毎月引き落とし）',0]); mon=SUB*n;
-        note='サブスクの方は、来た日のお支払いはありません。月2回まで（使わなかった回は翌月に繰り越しません）・縛りなし。やめるときは前月末までにLINE・店頭・お電話でご連絡ください。6週間のきまり（矯正の料金に戻る）は当てはめません。公式LINEにご登録の方が対象です。';
+        note='サブスクの方は、来た日のお支払いはありません。月2回まで（使わなかった回は翌月に繰り越しません）・縛りなし。対象は申し込みのときに決めた爪だけです（月ごとにほかの爪に替えることはできません）。やめるときは前月末までにLINE・店頭・お電話でご連絡ください。6週間のきまり（矯正の料金に戻る）は当てはめません。公式LINEにご登録の方が対象です。';
       }else{
         L.push([S.r+' 爪1枚 '+yen(TIER[S.r])+' × '+n+'枚',TIER[S.r]*n]);
         note='前回から6週間以内に受ける方の料金です。公式LINEにご登録の方が対象です。';
