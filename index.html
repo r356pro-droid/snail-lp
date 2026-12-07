@@ -892,7 +892,7 @@ section { padding: 96px 0; }
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">Snail式 集中矯正（代表施術・店舗のみ）</td></tr>
           <tr><td class="menu">1枚</td><td class="yen">¥22,800</td><td class="time">―</td></tr>
           <tr><td class="menu">2枚</td><td class="yen">¥36,800</td><td class="time">―</td></tr>
-          <tr><td class="menu">3枚目から（1枚につき）</td><td class="yen">+¥14,000</td><td class="time">―</td></tr>
+          <tr><td class="menu">3枚目から（1枚につき）</td><td class="yen">+¥10,000</td><td class="time">―</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">肥厚爪ケア（厚くなった爪を整えます・代表が担当）</td></tr>
           <tr><td class="menu">仕上げ（はじめて削る爪）1本</td><td class="yen">¥6,000</td><td class="time">―</td></tr>
           <tr><td class="menu">仕上げ 2本目から（1本につき）</td><td class="yen">+¥4,000</td><td class="time">―</td></tr>
@@ -1164,7 +1164,8 @@ countObserver.observe(document.querySelector('.number-bar'));
     }else{
       name='Snail式 集中矯正（代表施術）';
       L.push(['1枚目',22800]);
-      if(n>1) L.push(['2枚目から × '+(n-1)+'枚',14000*(n-1)]);
+      if(n>1) L.push(['2枚目',14000]);
+      if(n>2) L.push(['3枚目から × '+(n-2)+'枚',10000*(n-2)]);
       note='カウンセリングを含みます。';
     }
     var t=0,h=CAP+'<p class="est-name">'+name+'</p>';

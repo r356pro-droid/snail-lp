@@ -263,7 +263,8 @@ button { font-family: inherit; cursor: pointer; }
       }
     }else{
       L.push(['集中矯正 1枚目',22800]);
-      if(n>1) L.push(['集中矯正 2枚目から × '+(n-1)+'枚',14000*(n-1)]);
+      if(n>1) L.push(['集中矯正 2枚目',14000]);
+      if(n>2) L.push(['集中矯正 3枚目から × '+(n-2)+'枚',10000*(n-2)]);
       note='カウンセリングを含みます。';
     }
     var t=0; for(var i=0;i<L.length;i++) t+=L[i][1];
