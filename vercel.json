@@ -1,9 +1,39 @@
 {
+  "redirects": [
+    {
+      "source": "/yoyaku.html",
+      "destination": "https://makizume-care.vercel.app/yoyaku",
+      "permanent": false
+    },
+    {
+      "source": "/yoyaku",
+      "destination": "https://makizume-care.vercel.app/yoyaku",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/column", "destination": "https://makizume-care.vercel.app/column" },
-    { "source": "/column/:path*", "destination": "https://makizume-care.vercel.app/column/:path*" }
+    {
+      "source": "/column",
+      "destination": "https://makizume-care.vercel.app/column"
+    },
+    {
+      "source": "/column/:path*",
+      "destination": "https://makizume-care.vercel.app/column/:path*"
+    }
   ],
   "headers": [
-    { "source": "/lpimg/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }, { "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/lpimg/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
