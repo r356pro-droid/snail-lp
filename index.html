@@ -289,6 +289,7 @@ section { padding: 96px 0; }
 .est-opts { display: grid; gap: 10px; }
 .est-opts.c2 { grid-template-columns: repeat(2, 1fr); }
 .est-opts.c3 { grid-template-columns: repeat(3, 1fr); }
+.est-opts.c2 button[data-v="focus"] { grid-column: 1 / -1; }
 .est-opts.c4 { grid-template-columns: repeat(4, 1fr); }
 .est-opts button { position: relative; min-height: 68px; border: 1px solid rgba(8,80,94,0.2); background: #fff; border-radius: 10px; font-size: 1rem; font-weight: 500; color: var(--text); cursor: pointer; font-family: inherit; padding: 10px 8px; line-height: 1.5; letter-spacing: 0.03em; transition: border-color .25s, background .25s, box-shadow .25s, transform .25s; }
 .est-opts button small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--text-light); letter-spacing: 0.05em; }
@@ -329,6 +330,7 @@ section { padding: 96px 0; }
 .maint-hero .mh-price { font-family: 'Shippori Mincho', serif; font-weight: 700; color: var(--teal-dark); font-size: 2.6rem; line-height: 1.2; margin: 6px 0 2px; }
 .maint-hero .mh-price small { font-size: 0.4em; font-weight: 600; color: var(--text-light); margin-left: 4px; }
 .maint-hero .mh-lead { font-size: 1.02rem; font-weight: 700; color: var(--text); margin: 4px 0 8px; }
+.maint-note { max-width: 860px; margin: 22px auto 0; text-align: center; font-size: 0.9rem; color: var(--text-light); line-height: 1.9; }
 .maint-hero .mh-sub { font-size: 0.82rem; color: var(--text-light); line-height: 1.8; margin: 0; }
 .price-note { margin: 22px auto 0; max-width: 860px; font-size: 0.82rem; color: var(--text-light); background: var(--cream); padding: 18px 24px; border-radius: var(--radius-sm); line-height: 1.9; border: 1px solid rgba(11,79,94,0.04); }
 .compare-box { max-width: 760px; margin: 36px auto 0; background: var(--cream); border-radius: var(--radius); padding: 32px 28px; border: 1px solid rgba(11,79,94,0.06); }
@@ -846,7 +848,6 @@ section { padding: 96px 0; }
         <div class="est-opts c2" data-k="kind">
           <button type="button" data-v="first">はじめて矯正を受ける</button>
           <button type="button" data-v="cont">矯正を続けている<small>2回目から</small></button>
-          <button type="button" data-v="maint">矯正を終えて、形を保ちたい<small>メンテナンスプラン</small></button>
           <button type="button" data-v="focus">代表の集中矯正を受けたい<small>Snail式 集中矯正</small></button>
         </div>
       </div>
@@ -862,11 +863,7 @@ section { padding: 96px 0; }
       </div>
       <div class="est-out" id="estOut" aria-live="polite"></div>
     </div>
-    <div class="maint-hero fade-up">
-      <p class="mh-cap">矯正を終えた方の メンテナンスプラン</p>
-      <p class="mh-lead">巻き爪の再発予防に。整えた形を、毎月のお手入れで保ちます。</p>
-      <p class="mh-sub">料金は、お店でご案内します。</p>
-    </div>
+    <p class="maint-note fade-up">矯正を終えた方には、整えた形を保つための「メンテナンスコース」もございます。くわしくは、お店でおたずねください。</p>
     <details class="price-all fade-up">
       <summary>料金表をすべて見る（ご自宅への出張はこちら）</summary>
     <div class="price-table-wrap">
@@ -884,8 +881,8 @@ section { padding: 96px 0; }
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">B/Sスパンゲ矯正（毎回の料金）</td></tr>
           <tr><td class="menu">1本目</td><td class="yen">¥8,000</td><td class="time">約60分前後</td></tr>
           <tr><td class="menu">2本目から（1本につき）</td><td class="yen">+¥7,000</td><td class="time">―</td></tr>
-          <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">メンテナンスプラン（矯正を終えた方・毎月）</td></tr>
-          <tr><td class="menu">メンテナンスプラン（爪1枚ごと）</td><td class="yen" style="font-size:0.9em;">お店でご案内</td><td class="time">1枚 約15分</td></tr>
+          <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">メンテナンスコース（矯正を終えた方）</td></tr>
+          <tr><td class="menu">メンテナンスコース（爪1枚ごと）</td><td class="yen" style="font-size:0.9em;">お店でご案内</td><td class="time">1枚 約15分</td></tr>
           <tr><td colspan="3" style="text-align:left;background:var(--teal-dark);color:#fff;font-weight:700;">Snail式 集中矯正（代表施術・店舗のみ）</td></tr>
           <tr><td class="menu">1枚</td><td class="yen">¥22,800</td><td class="time">―</td></tr>
           <tr><td class="menu">2枚</td><td class="yen">¥36,800</td><td class="time">―</td></tr>
@@ -902,8 +899,8 @@ section { padding: 96px 0; }
     </div>
     <div class="price-note">
       ※ 表示価格はすべて消費税込みです。2026年12月1日からの料金です（11月30日までのご来店は、これまでの料金です）。<br>
-      ※ メンテナンスプランは、矯正を終えた方のメニューです。料金はお店でご案内します。<br>
-      ※ メンテナンスプランは、お店で受けるメニューです（ご自宅への出張では受けていません）。<br>
+      ※ メンテナンスコースは、矯正を終えた方のメニューです。料金はお店でご案内します。<br>
+      ※ メンテナンスコースは、お店で受けるメニューです（ご自宅への出張では受けていません）。<br>
       ※ Snail式 集中矯正の料金には、カウンセリングを含みます。<br>
       ※ 肥厚爪ケアは、カウンセリング料がかかりません。<br>
       ※ 矯正でのご自宅・介護施設への出張費は、香取市内は<strong style="color:var(--teal-dark);">無料</strong>、香取市外は1回 <strong style="color:var(--teal-dark);">¥1,000</strong> です（店舗での施術は不要です）。
@@ -1154,9 +1151,6 @@ countObserver.observe(document.querySelector('.number-bar'));
       if(S.place==='out') L.push(['出張費（香取市外）',1000]);
       note=S.kind==='first'?'2回目からは、カウンセリングがかかりません。':'毎回、この料金です。';
       if(S.place==='in') note+='香取市内は、出張費がかかりません。';
-    }else if(S.kind==='maint'){
-      out.innerHTML=CAP+'<p class="est-name">メンテナンスプラン</p><p class="est-note">矯正を終えた方のメニューです。料金は、お店でご案内します。</p>';
-      return;
     }else{
       name='Snail式 集中矯正（代表施術）';
       L.push(['1枚目',22800]);
